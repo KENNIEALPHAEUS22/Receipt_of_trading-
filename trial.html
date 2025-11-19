@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>receipt</title>
+ <style>
+  *{
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+  }
+  
+  body{
+   background-color: #DCDFF9;
+   padding: 5px;
+  }
+  
+  .cont{
+   border: 1px solid #07FF1E;
+   padding: 10px;
+   border-radius: 10px;
+   background-color: #fff;
+   box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+   width: 100%;
+  }
+  
+  h2{
+   text-align: center;
+   font-style: italic;
+   text-shadow: 1px 2px red;
+  }
+  
+  .inputed{
+   display: flex;
+   margin: 10px;
+   gap: 10px;
+   width: 90%;
+   padding: 7px;
+   border: none;
+   border-radius: 5px;
+   background-color: #FEFFB0;
+  }
+  
+.done{
+   text-align: center;
+   background-color: #07FF00;
+   border-radius: 5px;
+   padding: 10px;
+   text-align: center;
+   border: none;
+   margin: 0% 50% 0% 35%;
+   width: 20%;
+   font-weight: bolder;
+   font-size: 1.5em;
+   cursor: pointer;
+  }
+  
+  .done:hover{
+   opacity: 0.4;
+  }
+  
+ table {
+        width: 350px;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+    
+ th, td{
+  border-bottom: 1px solid gray;
+  text-align: left;
+  padding: 8px 5px;
+ }
+ 
+ .line{
+  border: 1px solid #000;
+  margin: 10px 0px 10px 0px;
+ }
+ 
+ .lastrow td{
+  border-top: 2px solid #000;
+  font-weight: bolder;
+ }
+ </style>
+  
+ </style>
+</head>
+
+<body>
+ <main class="cont">
+  <h2>Trading Receipt</h2>
+  
+  <section class="inputs">
+   <input type="text" id="commodity" placeholder="Name of product" class="inputed">
+   <input type="number" id="quantity" placeholder="Quantity taken" class="inputed">
+   <input type="number" id="price" placeholder="Price of each(one)" class="inputed">
+  </section>
+  
+   <button class="done">Done</button>
+   <div class="line"></div>
+   
+   <section>
+    <table class="table">
+     <tr>
+      <th>Commodity</th>
+      <th>Quantity</th>
+      <th>Unit price</th>
+      <th>Cost price</th>
+     </tr>
+     
+     <!--<tr>
+      <td>Apple</td>
+       <td>4</td>
+        <td>1200</td>
+         <td>4800</td>
+     </tr>
+     
+     <tr>
+       <td>Oranges</td>
+        <td>12</td>
+         <td>300</td>
+          <td>3600</td>
+     </tr>-->
+     <tr class="lastrow">
+      <td colspan="3">Grand Total</td>
+      <td class="grand">0</td>
+     </tr>
+    </table>
+   </section>
+
+  
+ </main>
+ <script>
+ 
+ 
+ const doneBtn = document.querySelector(".done");
+ 
+// const array = [];
+ let array = JSON.parse(localStorage.getItem("product")) || [];
+ 
+ function storedData(){
+  let data = JSON.parse(localStorage.getItem("product"));
+  console.log(data);
+ };
+ 
+ doneBtn.addEventListener("click",()=>{
+  const commodity = document.getElementById("commodity").value;
+ const quantity = Number(document.getElementById("quantity").value);
+ const unitPrice = Number(document.getElementById("price").value);
+ const totalCost = quantity*unitPrice;
+  if(commodity===""|| unitPrice<=0||quantity<=0){
+   alert("Ivalid inputs please try again");
+   return;
+  };
+  
+  const objects = {
+   commodity: commodity,
+   quantity: quantity,
+   unitPrice: unitPrice,
+   totalCost: totalCost,
+  };
+  
+  array.push(objects);
+  let grandTotal= 0;
+  array.forEach(item=>{
+   grandTotal+=item.totalCost
+  });
+  //console.log(grandTotal);
+  
+  const tableTr = document.querySelector (".table");
+  const tr = document.querySelector(".lastrow");
+  const td = document.querySelector(".grand");
+  
+  let row= document.createElement("tr");
+  row.innerHTML= `
+  <td>${commodity}</td>
+  <td>${quantity}</td>
+  <td>${unitPrice}</td>
+  <td>${totalCost}</td>
+  `;
+  tr.before(row);
+  td.innerHTML= `shs ${grandTotal}`;
+  
+  // clearing inputs
+  document.getElementById("commodity").value= "";
+  document.getElementById("quantity").value= "";
+  document.getElementById("price").value= "";
+  storingData();
+  
+ });
+ 
+ function storingData(){
+  localStorage.setItem("product",JSON.stringify(array));
+ };
+ 
+ 
+ 
+ </script>
+</body>
+
+</html>
